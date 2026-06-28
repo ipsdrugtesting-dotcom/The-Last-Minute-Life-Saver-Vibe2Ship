@@ -407,16 +407,20 @@ export default function App() {
   // Loading Screen
   if (loadingAuth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-whiteboard">
-        <div className="text-center space-y-4">
+      <div className="flex min-h-screen items-center justify-center bg-bg relative overflow-hidden font-mono">
+        <div className="scanline"></div>
+        <div className="blob blob-1"></div>
+        <div className="blob blob-3"></div>
+        
+        <div className="text-center space-y-4 z-10">
           <div className="relative inline-flex">
-            <BrainCircuit className="h-12 w-12 text-indigo-600 animate-pulse" />
+            <BrainCircuit className="h-12 w-12 text-accent animate-pulse" />
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
             </span>
           </div>
-          <p className="font-display text-sm font-bold tracking-tight text-slate-800">
+          <p className="font-mono text-xs tracking-wider text-muted uppercase animate-pulse">
             Establishing secure coaching connection...
           </p>
         </div>
@@ -427,50 +431,57 @@ export default function App() {
   // --- LANDING PAGE (Google Authentication Required) ---
   if (!user) {
     return (
-      <div className="relative min-h-screen overflow-hidden bg-whiteboard flex flex-col justify-between">
-        {/* Abstract Background Shapes */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-200/40 rounded-full blur-3xl -translate-y-1/2" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl translate-y-1/2" />
+      <div className="relative min-h-screen overflow-hidden bg-bg flex flex-col justify-between">
+        {/* Neon decorative layout grids & blobs */}
+        <div className="scanline" />
+        <div className="blob blob-1" />
+        <div className="blob blob-2" />
+        <div className="blob blob-3 opacity-15" />
 
-        <header className="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between z-10">
-          <div className="flex items-center gap-2">
-            <div className="rounded-xl bg-indigo-600 p-2 text-white">
-              <BrainCircuit className="h-5 w-5" />
+        <header className="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between z-10 border-b border-border/40">
+          <div className="flex items-center gap-2.5">
+            <div className="rounded-xl bg-accent/10 border border-accent/25 p-2 text-accent">
+              <BrainCircuit className="h-5 w-5 animate-pulse" />
             </div>
-            <span className="font-display text-lg font-bold tracking-tight text-slate-950">
-              Last-Minute Life Saver
-            </span>
+            <div>
+              <span className="font-display text-base font-extrabold tracking-tight text-fg block">
+                The Last-Minute Life Saver
+              </span>
+              <span className="text-[9px] text-muted font-mono uppercase block tracking-wider">
+                System Active • Ver 2.0
+              </span>
+            </div>
           </div>
         </header>
 
-        <main className="flex-1 max-w-4xl mx-auto px-6 flex flex-col justify-center items-center text-center z-10 py-12">
+        <main className="flex-1 max-w-4xl mx-auto px-6 flex flex-col justify-center items-center text-center z-10 py-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="space-y-6"
           >
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-3.5 py-1 text-xs font-semibold text-rose-800 border border-rose-200">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 border border-accent/25 px-4 py-1 text-[10px] font-mono font-bold text-accent uppercase tracking-wider">
               <Flame className="h-3.5 w-3.5 animate-pulse" /> Procrastination-Buster Engine
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-none">
+            <h1 className="font-display text-4xl sm:text-7xl font-extrabold tracking-tight text-fg leading-none">
               Overcome Procrastination <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-rose-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-orange-400">
                 In Exact Micro-Steps.
               </span>
             </h1>
 
-            <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
-              Staring at a blank screen? Panicking about imminent deadlines? Type your chaotic thoughts, unorganized assignments, or imminent deadlines in the <strong>Panic Box</strong>. We break it down into immediate atomic steps.
+            <p className="max-w-2xl mx-auto text-sm sm:text-base text-muted leading-relaxed font-semibold">
+              Staring at a blank screen? Panicking about imminent deadlines? Type your chaotic thoughts, unorganized assignments, or imminent deadlines in the <strong className="text-fg">Panic Box</strong>. We break it down into immediate atomic steps.
             </p>
 
             {authError && (
-              <div className="max-w-2xl mx-auto rounded-2xl border border-rose-200 bg-rose-50 p-4 text-left flex items-start gap-3 mt-4">
-                <AlertCircle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+              <div className="max-w-2xl mx-auto rounded-2xl border border-accent/30 bg-accent/5 p-4 text-left flex items-start gap-3 mt-4">
+                <AlertCircle className="h-5 w-5 text-accent shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-display text-sm font-bold text-rose-900">Sign-In Notice</h4>
-                  <p className="text-xs text-rose-700 leading-relaxed mt-0.5">{authError}</p>
+                  <h4 className="font-display text-sm font-bold text-accent uppercase tracking-wider font-mono">Sign-In Notice</h4>
+                  <p className="text-xs text-fg/80 leading-relaxed mt-0.5">{authError}</p>
                 </div>
               </div>
             )}
@@ -479,7 +490,7 @@ export default function App() {
               <button
                 onClick={handleGoogleSignIn}
                 disabled={isSigningIn}
-                className="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 px-6 py-3.5 text-sm font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-50 shadow-sm transition-all cursor-pointer hover:shadow-md active:scale-98 disabled:opacity-50"
+                className="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl bg-card border border-border hover:border-accent px-6 py-4 text-sm font-bold text-fg transition-all cursor-pointer hover:shadow-[0_0_20px_rgba(255,77,0,0.15)] active:scale-98 disabled:opacity-50"
               >
                 {/* Official SVG Google Logo */}
                 <svg className="h-5 w-5" viewBox="0 0 24 24">
@@ -494,7 +505,7 @@ export default function App() {
               <button
                 onClick={handleGuestSignIn}
                 disabled={isSigningIn}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600 px-6 py-3.5 text-sm font-semibold shadow-sm transition-all cursor-pointer hover:shadow-md active:scale-98 disabled:opacity-50"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-accent hover:bg-accent/90 text-bg px-6 py-4 text-sm font-bold shadow-lg shadow-accent/25 transition-all cursor-pointer active:scale-98 disabled:opacity-50 hover:shadow-[0_4px_24px_rgba(255,77,0,0.4)]"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>Try Demo Mode (Instant Guest Sign-In)</span>
@@ -504,40 +515,40 @@ export default function App() {
 
           {/* Visual Showcase Feature Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 text-left w-full">
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-              <div className="h-10 w-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-600 font-bold mb-4">
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <div className="h-10 w-10 rounded-xl bg-accent/15 flex items-center justify-center text-accent text-lg font-bold mb-4 border border-accent/20">
                 🤯
               </div>
-              <h3 className="font-display font-bold text-slate-900 text-base">Unload the Mess</h3>
-              <p className="mt-2 text-sm text-slate-500 leading-relaxed">
-                Type anything from "I'm scared of my midterm" to raw deadline copies. No order required.
+              <h3 className="font-display font-extrabold text-fg text-base">Unload the Mess</h3>
+              <p className="mt-2 text-xs text-muted leading-relaxed">
+                Type anything from "I'm scared of my midterm" to raw complex lists. No order or sanity required.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-              <div className="h-10 w-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold mb-4">
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <div className="h-10 w-10 rounded-xl bg-accent/15 flex items-center justify-center text-accent text-lg font-bold mb-4 border border-accent/20">
                 ⚡
               </div>
-              <h3 className="font-display font-bold text-slate-900 text-base">Atomic Breakdown</h3>
-              <p className="mt-2 text-sm text-slate-500 leading-relaxed">
+              <h3 className="font-display font-extrabold text-fg text-base">Atomic Breakdown</h3>
+              <p className="mt-2 text-xs text-muted leading-relaxed">
                 Gemini extracts exactly 2-3 tiny micro-steps. They are so small that saying "no" is impossible.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-              <div className="h-10 w-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 font-bold mb-4">
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <div className="h-10 w-10 rounded-xl bg-accent/15 flex items-center justify-center text-accent text-lg font-bold mb-4 border border-accent/20">
                 👊
               </div>
-              <h3 className="font-display font-bold text-slate-900 text-base">Assertive Support</h3>
-              <p className="mt-2 text-sm text-slate-500 leading-relaxed">
+              <h3 className="font-display font-extrabold text-fg text-base">Assertive Support</h3>
+              <p className="mt-2 text-xs text-muted leading-relaxed">
                 Receive custom tough-love, zen guidelines, or real-world friend quotes to unlock instant focus.
               </p>
             </div>
           </div>
         </main>
 
-        <footer className="w-full text-center py-6 text-xs text-slate-400 border-t border-slate-200/60 z-10 bg-white">
-          <p>© 2026 The Last-Minute Life Saver. Powered by Gemini & Secure Firestore.</p>
+        <footer className="w-full text-center py-6 text-[10px] font-mono text-muted border-t border-border/40 z-10 bg-bg">
+          <p>© 2026 THE LAST-MINUTE LIFE SAVER. POWERED BY GEMINI & SECURE FIRESTORE.</p>
         </footer>
       </div>
     );
@@ -545,19 +556,24 @@ export default function App() {
 
   // --- MAIN DASHBOARD (Authenticated State) ---
   return (
-    <div className="min-h-screen bg-whiteboard flex flex-col justify-between">
+    <div className="min-h-screen bg-bg flex flex-col justify-between relative overflow-hidden">
+      {/* Background decorations */}
+      <div className="scanline" />
+      <div className="blob blob-1" />
+      <div className="blob blob-2" />
+      
       {/* Top Navigation / App Bar */}
-      <nav className="bg-white border-b border-slate-100 px-6 py-4 sticky top-0 z-20 shadow-sm/50">
+      <nav className="bg-card/90 backdrop-blur-md border-b border-border px-6 py-4 sticky top-0 z-20 shadow-xl">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="rounded-xl bg-indigo-600 p-2 text-white shadow-sm shadow-indigo-100">
-              <BrainCircuit className="h-5 w-5" />
+          <div className="flex items-center gap-2.5">
+            <div className="rounded-xl bg-accent/10 border border-accent/25 p-2 text-accent shadow-lg shadow-accent/5">
+              <BrainCircuit className="h-5 w-5 animate-pulse" />
             </div>
             <div>
-              <span className="font-display text-base font-extrabold tracking-tight text-slate-950 block">
+              <span className="font-display text-base font-extrabold tracking-tight text-fg block">
                 Last-Minute Life Saver
               </span>
-              <span className="text-[10px] text-slate-400 font-medium block">Proactive Anti-Procrastination Engine</span>
+              <span className="text-[9px] text-muted font-mono uppercase tracking-wider block">Proactive Anti-Procrastination Engine</span>
             </div>
           </div>
 
@@ -565,12 +581,12 @@ export default function App() {
             {/* Notification Permission Status and Test trigger */}
             <button
               onClick={triggerTestNotification}
-              className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold shadow-xs cursor-pointer transition-all ${
+              className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider cursor-pointer transition-all ${
                 notificationPermission === "granted"
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
+                  ? "bg-accent/10 border-accent/25 text-accent hover:bg-accent/20"
                   : notificationPermission === "denied"
-                  ? "bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100"
-                  : "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
+                  ? "bg-rose-500/10 border-rose-500/20 text-rose-400 hover:bg-rose-500/20"
+                  : "bg-amber-500/10 border-amber-500/20 text-amber-400 hover:bg-amber-500/20"
               }`}
               title={
                 notificationPermission === "granted"
@@ -579,9 +595,9 @@ export default function App() {
               }
             >
               {notificationPermission === "granted" ? (
-                <BellRing className="h-3.5 w-3.5 text-emerald-600 animate-bounce" />
+                <BellRing className="h-3.5 w-3.5 text-accent animate-bounce" />
               ) : (
-                <BellOff className="h-3.5 w-3.5 text-amber-600" />
+                <BellOff className="h-3.5 w-3.5 text-amber-500" />
               )}
               <span className="hidden md:inline">
                 {notificationPermission === "granted" ? "Push Active" : "Enable Push"}
@@ -589,31 +605,31 @@ export default function App() {
             </button>
 
             {/* User Details */}
-            <div className="flex items-center gap-2.5 bg-whiteboard border border-slate-100 rounded-2xl px-3 py-1.5">
+            <div className="flex items-center gap-2.5 bg-surface border border-border rounded-xl px-3 py-1.5">
               {user.photoURL ? (
                 <img
                   src={user.photoURL}
                   alt={user.displayName || "User"}
-                  className="h-7 w-7 rounded-full object-cover border border-indigo-200"
+                  className="h-7 w-7 rounded-full object-cover border border-accent/20"
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <div className="h-7 w-7 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 text-xs font-bold font-display">
+                <div className="h-7 w-7 rounded-full bg-accent/10 flex items-center justify-center text-accent text-xs font-bold font-display">
                   {user.isAnonymous ? "👑" : (user.displayName ? user.displayName[0] : "G")}
                 </div>
               )}
-              <span className="hidden sm:inline text-xs font-semibold text-slate-700">
-                {user.isAnonymous ? "Guest Life Saver" : (user.displayName || "Life Saver User")}
+              <span className="hidden sm:inline text-xs font-semibold text-fg/90">
+                {user.isAnonymous ? "Guest Mode" : (user.displayName || "Rescue Target")}
               </span>
             </div>
 
             {/* Logout */}
             <button
               onClick={handleLogout}
-              className="flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 shadow-sm transition-all cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl bg-surface border border-border hover:border-accent px-3.5 py-1.5 text-xs font-bold text-muted hover:text-fg hover:shadow-[0_0_15px_rgba(255,77,0,0.15)] transition-all cursor-pointer"
               title="Logout"
             >
-              <LogOut className="h-3.5 w-3.5" />
+              <LogOut className="h-3.5 w-3.5 text-accent" />
               <span className="hidden sm:inline">Logout</span>
             </button>
           </div>
@@ -621,18 +637,18 @@ export default function App() {
       </nav>
 
       {/* Main Workspace */}
-      <main className="flex-grow max-w-7xl w-full mx-auto px-6 py-8">
+      <main className="flex-grow max-w-7xl w-full mx-auto px-6 py-8 z-10">
         {/* Banner Alert for Action Errors */}
         {actionError && (
-          <div className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 p-4 flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+          <div className="mb-6 rounded-2xl border border-accent/30 bg-accent/5 p-4 flex items-start gap-3">
+            <AlertCircle className="h-5 w-5 text-accent shrink-0 mt-0.5" />
             <div className="flex-grow">
-              <h4 className="font-display text-sm font-bold text-rose-900">Database Sync Issue</h4>
-              <p className="text-xs text-rose-700 leading-normal mt-0.5">{actionError}</p>
+              <h4 className="font-display text-sm font-bold text-accent uppercase tracking-wider font-mono">Database Sync Issue</h4>
+              <p className="text-xs text-fg/80 leading-normal mt-0.5">{actionError}</p>
             </div>
             <button
               onClick={() => setActionError(null)}
-              className="text-rose-500 hover:text-rose-800 text-xs font-semibold"
+              className="text-accent hover:underline text-xs font-mono font-semibold"
             >
               Dismiss
             </button>
@@ -650,48 +666,48 @@ export default function App() {
             <PanicBox onAnalyze={handleAnalyzePanic} isLoading={isAnalyzing} />
 
             {/* Coach's Mindset Analytics Panel */}
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-              <h3 className="font-display font-bold text-slate-900 text-sm flex items-center gap-2">
-                <Flame className="h-4 w-4 text-rose-500" /> Focus Momentum
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-2xl relative overflow-hidden">
+              <h3 className="font-display font-extrabold text-fg text-sm flex items-center gap-2">
+                <Flame className="h-4 w-4 text-accent animate-pulse" /> Focus Momentum
               </h3>
-              <p className="text-xs text-slate-500 mt-1">Real-time stats of your battle with procrastination.</p>
+              <p className="text-xs text-muted mt-1">Real-time stats of your battle with procrastination.</p>
 
               <div className="grid grid-cols-2 gap-4 mt-5">
-                <div className="bg-whiteboard/70 rounded-2xl p-4 border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Panics Handled</span>
-                  <span className="text-2xl font-black text-slate-900 font-mono mt-1 block">
+                <div className="bg-surface rounded-2xl p-4 border border-border">
+                  <span className="text-[9px] font-mono font-bold text-muted uppercase tracking-wider block">Panics Handled</span>
+                  <span className="text-2xl font-black text-accent font-mono mt-1 block">
                     {tasks.length}
                   </span>
                 </div>
-                <div className="bg-emerald-50/50 rounded-2xl p-4 border border-emerald-100/50">
-                  <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider block">Fully Saved</span>
-                  <span className="text-2xl font-black text-emerald-700 font-mono mt-1 block">
+                <div className="bg-emerald-500/5 rounded-2xl p-4 border border-emerald-500/20">
+                  <span className="text-[9px] font-mono font-bold text-emerald-400 uppercase tracking-wider block">Fully Saved</span>
+                  <span className="text-2xl font-black text-emerald-400 font-mono mt-1 block">
                     {completedTasks.length}
                   </span>
                 </div>
               </div>
 
               {/* Progress on Atomic Tasks */}
-              <div className="mt-5 bg-indigo-50/30 rounded-2xl p-4 border border-indigo-50/80">
-                <div className="flex justify-between items-center text-xs text-indigo-900 font-bold">
-                  <span className="flex items-center gap-1">
-                    <CheckCircle className="h-3.5 w-3.5 text-indigo-500" /> Milestones Crushed
+              <div className="mt-5 bg-accent/5 rounded-2xl p-4 border border-accent/15">
+                <div className="flex justify-between items-center text-xs text-fg font-bold">
+                  <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider">
+                    <CheckCircle className="h-3.5 w-3.5 text-accent animate-pulse" /> Milestones Crushed
                   </span>
-                  <span className="font-mono bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">
+                  <span className="font-mono bg-accent/15 text-accent border border-accent/20 px-2.5 py-0.5 rounded-full text-xs">
                     {completedMicroSteps}/{totalMicroSteps}
                   </span>
                 </div>
                 {totalMicroSteps > 0 ? (
-                  <div className="mt-2.5">
-                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div className="mt-3">
+                    <div className="h-1.5 w-full bg-surface rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-indigo-600 rounded-full transition-all duration-500"
+                        className="h-full bg-accent rounded-full transition-all duration-500"
                         style={{ width: `${Math.round((completedMicroSteps / totalMicroSteps) * 100)}%` }}
                       />
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[11px] text-slate-500 italic mt-2">Submit messy tasks in the Panic Box to generate action steps.</p>
+                  <p className="text-[10px] text-muted font-mono italic mt-2.5 leading-normal">Submit messy tasks in the Panic Box to generate action steps.</p>
                 )}
               </div>
             </div>
@@ -699,24 +715,24 @@ export default function App() {
 
           {/* Right Column: Active and Completed Action Plans */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="flex items-center justify-between border-b border-border pb-4">
               <div className="flex items-center gap-2">
-                <ClipboardList className="h-5 w-5 text-indigo-600" />
-                <h2 className="font-display text-lg font-bold text-slate-900">Your Structured Action Plans</h2>
+                <ClipboardList className="h-5 w-5 text-accent" />
+                <h2 className="font-display text-lg font-bold text-fg">Your Structured Action Plans</h2>
               </div>
-              <span className="text-xs font-semibold text-slate-500 bg-slate-100 rounded-full px-3 py-1 font-mono">
+              <span className="text-[10px] font-bold text-accent bg-accent/15 border border-accent/20 rounded-full px-3 py-1 font-mono uppercase tracking-wider">
                 {activeTasks.length} active
               </span>
             </div>
 
             {/* List of Tasks */}
             {tasks.length === 0 ? (
-              <div className="rounded-2xl border-2 border-dashed border-slate-200 p-12 text-center bg-white">
-                <div className="h-12 w-12 rounded-full bg-whiteboard flex items-center justify-center text-slate-400 mx-auto">
+              <div className="rounded-2xl border-2 border-dashed border-border p-12 text-center bg-card shadow-2xl">
+                <div className="h-12 w-12 rounded-full bg-surface border border-border flex items-center justify-center text-muted mx-auto">
                   <Clock className="h-6 w-6" />
                 </div>
-                <h4 className="mt-4 font-display font-bold text-slate-800 text-base">Perfect Quiet... or Procrastination?</h4>
-                <p className="mt-2 text-sm text-slate-500 max-w-sm mx-auto">
+                <h4 className="mt-4 font-display font-extrabold text-fg text-base">Perfect Quiet... or Procrastination?</h4>
+                <p className="mt-2 text-xs text-muted max-w-sm mx-auto leading-relaxed">
                   There are no current urgent tasks. If there's something you are putting off, drop a quick dump of your situation in the Panic Box!
                 </p>
               </div>
@@ -741,8 +757,8 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-100 py-6 text-center text-xs text-slate-400 mt-12">
-        <p>© 2026 The Last-Minute Life Saver. Complete data privacy guaranteed via Firebase sandboxing.</p>
+      <footer className="bg-card border-t border-border py-6 text-center text-[10px] font-mono text-muted mt-12 z-10">
+        <p>© 2026 THE LAST-MINUTE LIFE SAVER. SECURED AUTHENTICATION & ENCRYPTED FIRESTORE DATA PROTECTION.</p>
       </footer>
     </div>
   );

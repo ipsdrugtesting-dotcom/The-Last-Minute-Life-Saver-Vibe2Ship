@@ -82,21 +82,21 @@ export const AnxietyInsight: React.FC<AnxietyInsightProps> = ({ tasks }) => {
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
-      className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 shadow-xs"
+      className="mb-6 rounded-2xl border border-accent/30 bg-surface/80 p-4 shadow-xl"
     >
       <div className="flex items-start gap-3">
-        <div className="rounded-xl bg-amber-100 p-2 text-amber-800 shrink-0 mt-0.5">
-          <AlertTriangle className="h-5 w-5 animate-pulse text-amber-700" />
+        <div className="rounded-xl bg-accent/10 p-2 text-accent shrink-0 mt-0.5">
+          <AlertTriangle className="h-5 w-5 animate-pulse text-accent" />
         </div>
         
         <div className="flex-1 min-w-0 space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider">
-              Strategic Macro-Strategy
+            <span className="text-[10px] font-mono text-accent uppercase tracking-wider">
+              Strategic Emergency Plan
             </span>
-            <span className="flex items-center gap-1 text-[9px] bg-amber-200/60 text-amber-950 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
-              <Sparkles className="h-2.5 w-2.5 text-amber-800 animate-pulse" />
-              Proactive Insight
+            <span className="flex items-center gap-1 text-[9px] bg-accent/15 text-accent font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border border-accent/25">
+              <Sparkles className="h-2.5 w-2.5 text-accent animate-pulse" />
+              Proactive Intel
             </span>
           </div>
 
@@ -109,9 +109,9 @@ export const AnxietyInsight: React.FC<AnxietyInsightProps> = ({ tasks }) => {
                 exit={{ opacity: 0 }}
                 className="flex items-center gap-2 py-1"
               >
-                <Loader2 className="h-3 w-3 text-amber-700 animate-spin shrink-0" />
-                <span className="text-xs text-amber-800/80 font-medium italic">
-                  Analyzing current anxiety levels to generate immediate route of least resistance...
+                <Loader2 className="h-3 w-3 text-accent animate-spin shrink-0" />
+                <span className="text-xs text-muted/80 font-mono italic">
+                  Analyzing system state to find route of least resistance...
                 </span>
               </motion.div>
             ) : (
@@ -120,7 +120,7 @@ export const AnxietyInsight: React.FC<AnxietyInsightProps> = ({ tasks }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="text-xs md:text-sm font-semibold leading-relaxed text-amber-950"
+                className="text-xs md:text-sm font-semibold leading-relaxed text-fg"
               >
                 {insight}
               </motion.p>

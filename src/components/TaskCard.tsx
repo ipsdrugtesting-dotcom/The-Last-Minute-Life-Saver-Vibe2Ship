@@ -208,22 +208,22 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
   const priorityStyles = {
     High: {
-      bg: "bg-rose-50/50",
-      text: "text-rose-900",
-      border: "border-rose-200/60",
-      badge: "bg-rose-100/80 text-rose-850 border border-rose-200/80 shadow-xs"
+      bg: "bg-accent/5",
+      text: "text-accent",
+      border: "border-accent/30",
+      badge: "bg-accent/15 text-accent border border-accent/25 shadow-lg shadow-accent/5"
     },
     Medium: {
-      bg: "bg-amber-50/50",
-      text: "text-amber-900",
-      border: "border-amber-200/60",
-      badge: "bg-amber-100/80 text-amber-850 border border-amber-200/80 shadow-xs"
+      bg: "bg-amber-500/5",
+      text: "text-amber-400",
+      border: "border-amber-500/30",
+      badge: "bg-amber-500/15 text-amber-400 border border-amber-500/25"
     },
     Low: {
-      bg: "bg-emerald-50/50",
-      text: "text-emerald-900",
-      border: "border-emerald-200/60",
-      badge: "bg-emerald-100/80 text-emerald-850 border border-emerald-200/80 shadow-xs"
+      bg: "bg-emerald-500/5",
+      text: "text-emerald-400",
+      border: "border-emerald-500/30",
+      badge: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/25"
     }
   };
 
@@ -236,19 +236,23 @@ export const TaskCard: React.FC<TaskCardProps> = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3 }}
-      className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-6 shadow-whiteboard transition-all duration-300 hover:shadow-whiteboard-hover ${
-        task.completed ? "border-slate-200 bg-slate-50/20 opacity-75" : "border-slate-200/80 hover:border-slate-300"
+      className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-6 shadow-2xl transition-all duration-300 ${
+        task.completed 
+          ? "border-border bg-card/60 opacity-60" 
+          : task.priority === "High"
+          ? "border-accent/30 hover:border-accent/50 shadow-accent/5"
+          : "border-border hover:border-border/80"
       }`}
     >
       {/* Urgency Indicator Ribbon */}
       <div
-        className={`absolute top-0 left-0 right-0 h-1.5 ${
+        className={`absolute top-0 left-0 right-0 h-1 ${
           task.completed
-            ? "bg-slate-300"
+            ? "bg-muted/40"
             : task.priority === "High"
-            ? "bg-rose-500 animate-pulse"
+            ? "bg-accent animate-pulse"
             : task.priority === "Medium"
-            ? "bg-amber-400"
+            ? "bg-amber-500"
             : "bg-emerald-500"
         }`}
       />
@@ -257,12 +261,12 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         {/* Card Header Actions */}
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wide ${currentStyles.badge}`}>
+            <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider ${currentStyles.badge}`}>
               {task.priority} Priority
             </span>
             {task.completed && (
-              <span className="flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-                <CheckCircle className="h-3.5 w-3.5 text-emerald-600" /> Complete
+              <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                <CheckCircle className="h-3.5 w-3.5 text-emerald-400" /> Saved
               </span>
             )}
           </div>
@@ -270,10 +274,10 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           <div className="flex items-center gap-1">
             <button
               onClick={() => onToggleComplete(task.id)}
-              className={`rounded-full p-1.5 transition-all ${
+              className={`rounded-full p-1.5 transition-all cursor-pointer ${
                 task.completed
-                  ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
-                  : "bg-slate-50 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  ? "bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20"
+                  : "bg-surface text-muted hover:bg-border hover:text-fg"
               }`}
               title={task.completed ? "Mark as active" : "Mark as complete"}
             >
@@ -281,7 +285,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
             </button>
             <button
               onClick={() => onDelete(task.id)}
-              className="rounded-full p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-all"
+              className="rounded-full p-1.5 text-muted hover:bg-accent/10 hover:text-accent transition-all cursor-pointer"
               title="Delete task"
             >
               <Trash2 className="h-4 w-4" />
@@ -291,8 +295,8 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
         {/* Task Title */}
         <h3
-          className={`mt-4 font-display text-lg font-bold tracking-tight text-slate-900 leading-snug ${
-            task.completed ? "line-through text-slate-400" : ""
+          className={`mt-4 font-display text-lg font-bold tracking-tight text-fg leading-snug ${
+            task.completed ? "line-through text-muted" : ""
           }`}
         >
           {task.title}
@@ -303,12 +307,12 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           <div className="mt-2.5">
             <button
               onClick={() => setShowOriginal(!showOriginal)}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors"
+              className="text-xs font-mono text-accent hover:underline transition-colors cursor-pointer"
             >
               {showOriginal ? "Hide raw dump ↩" : "Show original panic log ↪"}
             </button>
             {showOriginal && (
-              <div className="mt-2 rounded-xl bg-slate-50 p-3 font-mono text-[11px] leading-relaxed text-slate-600 border border-slate-100 whitespace-pre-wrap max-h-28 overflow-y-auto">
+              <div className="mt-2 rounded-xl bg-surface p-3 font-mono text-[11px] leading-relaxed text-muted border border-border whitespace-pre-wrap max-h-28 overflow-y-auto">
                 "{task.originalPanic}"
               </div>
             )}
@@ -317,16 +321,16 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
         {/* Progress Tracker bar */}
         <div className="mt-5">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
-            <span>Actionable Milestones</span>
-            <span className="font-mono text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded">
+          <div className="flex items-center justify-between text-xs text-muted font-medium">
+            <span className="font-mono text-[11px] uppercase tracking-wider">Actionable Milestones</span>
+            <span className="font-mono text-accent font-bold bg-accent/10 px-2 py-0.5 rounded border border-accent/15">
               {progressPercent}% ({completedSteps}/{totalSteps})
             </span>
           </div>
-          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface">
             <div
               className={`h-full rounded-full transition-all duration-500 ease-out ${
-                task.completed ? "bg-emerald-500" : task.priority === "High" ? "bg-rose-500" : "bg-indigo-600"
+                task.completed ? "bg-emerald-500" : task.priority === "High" ? "bg-accent" : "bg-amber-500"
               }`}
               style={{ width: `${progressPercent}%` }}
             />
@@ -336,13 +340,13 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         {/* Action Steps */}
         <div className="mt-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Micro-Steps Plan</span>
+            <span className="text-[10px] font-mono font-bold text-muted uppercase tracking-wider">Micro-Steps Plan</span>
             <button
               onClick={handleScheduleICS}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-100 bg-indigo-50/50 hover:bg-indigo-50 active:scale-95 px-3 py-1.5 text-xs font-bold text-indigo-600 transition-all cursor-pointer hover:shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface hover:bg-border active:scale-95 px-3 py-1.5 text-xs font-bold text-fg/80 transition-all cursor-pointer hover:shadow-sm"
               title="Add this plan to your calendar"
             >
-              <Calendar className="h-3.5 w-3.5 text-indigo-500" />
+              <Calendar className="h-3.5 w-3.5 text-accent" />
               <span>Schedule It</span>
             </button>
           </div>
@@ -351,24 +355,24 @@ export const TaskCard: React.FC<TaskCardProps> = ({
               <button
                 key={index}
                 onClick={() => onToggleStep(task.id, index)}
-                className={`w-full text-left flex items-start gap-3 rounded-xl border p-3 transition-all ${
+                className={`w-full text-left flex items-start gap-3 rounded-xl border p-3 transition-all cursor-pointer ${
                   step.completed
-                    ? "border-slate-100 bg-slate-50/50 text-slate-400"
-                    : "border-slate-100 bg-slate-50/20 hover:border-slate-300 hover:bg-slate-50/60"
+                    ? "border-border bg-surface/30 text-muted"
+                    : "border-border bg-surface/60 hover:border-accent/40 hover:bg-surface"
                 }`}
               >
                 <div
                   className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-all ${
                     step.completed
-                      ? "border-emerald-500 bg-emerald-500 text-white"
-                      : "border-slate-300 bg-white group-hover:border-indigo-500"
+                      ? "border-emerald-500 bg-emerald-500 text-bg"
+                      : "border-border bg-surface group-hover:border-accent"
                   }`}
                 >
-                  {step.completed && <Check className="h-3 w-3 stroke-[3px]" />}
+                  {step.completed && <Check className="h-3 w-3 stroke-[3px] text-bg" />}
                 </div>
                 <span
-                  className={`text-sm font-medium leading-tight ${
-                    step.completed ? "line-through text-slate-400" : "text-slate-700"
+                  className={`text-sm font-semibold leading-tight ${
+                    step.completed ? "line-through text-muted" : "text-fg"
                   }`}
                 >
                   {step.text}
@@ -381,10 +385,10 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
       {/* coaching advice */}
       {task.quote && (
-        <div className="mt-6 rounded-xl border border-indigo-100 bg-indigo-50/30 p-3.5">
+        <div className="mt-6 rounded-xl border border-border bg-surface/40 p-3.5">
           <div className="flex gap-2">
-            <Sparkles className="h-4 w-4 text-indigo-500 shrink-0 mt-0.5" />
-            <div className="text-xs leading-relaxed text-slate-600 italic font-medium">
+            <Sparkles className="h-4 w-4 text-accent shrink-0 mt-0.5 animate-pulse" />
+            <div className="text-xs leading-relaxed text-fg/80 italic font-medium">
               "{task.quote}"
             </div>
           </div>
@@ -392,29 +396,29 @@ export const TaskCard: React.FC<TaskCardProps> = ({
       )}
 
       {/* Interactive 25-minute 'Focus Mode' countdown timer */}
-      <div className="mt-6 pt-5 border-t border-slate-100">
+      <div className="mt-6 pt-5 border-t border-border">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-1.5">
-            <Timer className="h-4 w-4 text-slate-500" />
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Focus Block Mode</span>
+            <Timer className="h-4 w-4 text-muted" />
+            <span className="text-[10px] font-mono font-bold text-muted uppercase tracking-wider">Focus Block Mode</span>
           </div>
           <div className="flex items-center gap-1.5">
             <button
               onClick={() => resetTimer(25 * 60)}
-              className={`text-[10px] font-bold px-2 py-1 rounded border transition-all cursor-pointer ${
+              className={`text-[10px] font-mono font-bold px-2 py-1 rounded border transition-all cursor-pointer ${
                 initialTime === 25 * 60 && !timerRunning && timeLeft === 25 * 60
-                  ? "bg-indigo-50 border-indigo-200 text-indigo-700"
-                  : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
+                  ? "bg-accent/15 border-accent/30 text-accent"
+                  : "bg-surface border-border text-muted hover:bg-border"
               }`}
             >
               25m Pomodoro
             </button>
             <button
               onClick={() => resetTimer(10)}
-              className={`text-[10px] font-bold px-2 py-1 rounded border transition-all cursor-pointer ${
+              className={`text-[10px] font-mono font-bold px-2 py-1 rounded border transition-all cursor-pointer ${
                 initialTime === 10 && !timerRunning && timeLeft === 10
-                  ? "bg-amber-50 border-amber-200 text-amber-700"
-                  : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
+                  ? "bg-accent/15 border-accent/30 text-accent"
+                  : "bg-surface border-border text-muted hover:bg-border"
               }`}
               title="Test completion chime & step prompt instantly (10 seconds)"
             >
@@ -424,15 +428,15 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         </div>
 
         {/* Timer main interface card */}
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/40 p-4 transition-all duration-300">
+        <div className="rounded-xl border border-border bg-surface/30 p-4 transition-all duration-300">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="font-mono text-2xl font-black text-slate-800 tabular-nums select-none tracking-tight">
+              <div className="font-mono text-2xl font-black text-fg tabular-nums select-none tracking-tight">
                 {formatTime(timeLeft)}
               </div>
-              <div className="h-1 w-20 bg-slate-100 rounded-full overflow-hidden shrink-0">
+              <div className="h-1 w-20 bg-border rounded-full overflow-hidden shrink-0">
                 <div 
-                  className="h-full bg-indigo-600 transition-all duration-300"
+                  className="h-full bg-accent transition-all duration-300"
                   style={{ width: `${(timeLeft / initialTime) * 100}%` }}
                 />
               </div>
@@ -442,18 +446,18 @@ export const TaskCard: React.FC<TaskCardProps> = ({
               <button
                 onClick={toggleTimer}
                 disabled={task.completed || timeLeft === 0}
-                className={`flex h-8 w-8 items-center justify-center rounded-lg transition-all border shadow-xs cursor-pointer ${
+                className={`flex h-8 w-8 items-center justify-center rounded-lg transition-all border cursor-pointer ${
                   timerRunning
-                    ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
-                    : "bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700 disabled:opacity-30 disabled:pointer-events-none"
+                    ? "bg-accent/10 border-accent/35 text-accent hover:bg-accent/20"
+                    : "bg-accent border-accent text-bg hover:bg-accent/90 disabled:opacity-30 disabled:pointer-events-none"
                 }`}
                 title={timerRunning ? "Pause timer" : "Start timer"}
               >
-                {timerRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-white" />}
+                {timerRunning ? <Pause className="h-4 w-4 text-accent" /> : <Play className="h-4 w-4 fill-bg text-bg" />}
               </button>
               <button
                 onClick={() => resetTimer(initialTime)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-slate-800 hover:bg-slate-50 shadow-xs cursor-pointer transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted hover:text-fg hover:bg-border cursor-pointer transition-colors"
                 title="Reset timer"
               >
                 <RotateCcw className="h-4 w-4" />
@@ -463,37 +467,37 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
           {/* Toast / Prompt Overlay inside the block */}
           {showToast && (
-            <div className="mt-3 flex items-start gap-2 rounded-lg bg-emerald-50 border border-emerald-100 p-2.5 text-emerald-800 animate-fadeIn">
-              <Bell className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0 animate-bounce" />
+            <div className="mt-3 flex items-start gap-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-2.5 text-emerald-400">
+              <Bell className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0 animate-bounce" />
               <div className="text-xs">
-                <p className="font-bold">⏰ Focus session finished!</p>
-                <p className="text-emerald-700 text-[11px] mt-0.5">Subtle chime completed. Keep the momentum going!</p>
+                <p className="font-bold font-mono uppercase tracking-wider">⏰ Timer Finished!</p>
+                <p className="text-emerald-400/80 text-[11px] mt-0.5">Subtle audio chime triggered. Maintain momentum!</p>
               </div>
             </div>
           )}
 
           {showPrompt && firstUncompletedStep && (
-            <div className="mt-3 rounded-lg bg-indigo-50 border border-indigo-100 p-3 text-indigo-900 animate-slideDown">
-              <p className="text-xs font-bold flex items-center gap-1">
-                <Flame className="h-3.5 w-3.5 text-indigo-600 animate-pulse" />
-                Prompt: Let's lock in your progress!
+            <div className="mt-3 rounded-lg bg-accent/5 border border-accent/20 p-3 text-fg">
+              <p className="text-xs font-bold font-mono uppercase tracking-wider text-accent flex items-center gap-1">
+                <Flame className="h-3.5 w-3.5 text-accent animate-pulse" />
+                Momentum Booster Check
               </p>
-              <p className="text-xs text-slate-600 mt-1">
+              <p className="text-xs text-muted mt-1 leading-normal">
                 Awesome work staying focused! Did you complete the first micro-step?
               </p>
-              <div className="mt-2.5 bg-white border border-indigo-50 rounded-lg p-2 text-xs font-medium text-slate-700">
+              <div className="mt-2.5 bg-surface border border-border rounded-lg p-2.5 text-xs font-semibold text-fg/90">
                 "{firstUncompletedStep.text}"
               </div>
               <div className="mt-2.5 flex items-center gap-2">
                 <button
                   onClick={handleCompleteFirstStep}
-                  className="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-95"
+                  className="rounded-lg bg-accent hover:bg-accent/90 text-bg px-3 py-1.5 text-xs font-bold shadow-md cursor-pointer transition-all active:scale-95"
                 >
                   Yes, check it off!
                 </button>
                 <button
                   onClick={() => setShowPrompt(false)}
-                  className="rounded-lg bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 px-3 py-1.5 text-xs font-semibold cursor-pointer transition-all"
+                  className="rounded-lg bg-surface hover:bg-border text-muted border border-border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-all"
                 >
                   Dismiss
                 </button>
@@ -502,11 +506,11 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           )}
           
           {showPrompt && !firstUncompletedStep && (
-            <div className="mt-3 rounded-lg bg-emerald-50 border border-emerald-100 p-3 text-emerald-900 text-xs">
-              <p className="font-bold flex items-center gap-1">
-                <CheckCircle className="h-3.5 w-3.5 text-emerald-600" /> All steps completed!
+            <div className="mt-3 rounded-lg bg-emerald-500/5 border border-emerald-500/25 p-3 text-emerald-400 text-xs">
+              <p className="font-bold flex items-center gap-1 font-mono uppercase tracking-wider">
+                <CheckCircle className="h-3.5 w-3.5 text-emerald-400" /> Fully Crushed!
               </p>
-              <p className="text-slate-600 mt-1">You have fully crushed this task! No outstanding micro-steps left.</p>
+              <p className="text-emerald-400/80 mt-1 leading-normal">All outstanding micro-steps are complete. Take a breather—you did amazing!</p>
             </div>
           )}
         </div>

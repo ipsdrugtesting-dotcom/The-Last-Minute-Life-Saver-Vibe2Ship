@@ -17,9 +17,10 @@ const TONES = [
 ];
 
 const PRESETS = [
-  "My major college essay is due tomorrow morning and I haven't even chosen a topic. I'm totally overwhelmed and paralyzed.",
-  "I have a big presentation in 3 hours. The slide deck is messy, the demo has bugs, and I'm stressing out in my room.",
-  "I have 5 different exams and homework submissions all piled up for Friday, and I keep staring at the screen and doing nothing."
+  { label: "Forgot anniversary", text: "I forgot my anniversary and it's today. I have zero gifts, no reservations, and we get off work in 3 hours." },
+  { label: "2hr deadline", text: "I have a major deadline in 2 hours. I haven't started, my workspace is a mess, and I am currently stuck scrolling on my phone." },
+  { label: "Speech tomorrow", text: "I need to give an important speech tomorrow morning to 50 people. My slides are empty, my voice is shaky, and I am terrified." },
+  { label: "Surprise guests", text: "Surprise guests are arriving in exactly 1 hour. My kitchen is filthy, there's dirty laundry on the sofa, and I have nothing prepared to host them." }
 ];
 
 export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
@@ -173,32 +174,53 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
     });
   };
 
+  // Glow effect on mouse move
+  const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const [hovering, setHovering] = useState(false);
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setCoords({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    });
+  };
+
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-whiteboard">
+    <div 
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => setHovering(false)}
+      style={{
+        background: hovering
+          ? `radial-gradient(circle 300px at ${coords.x}px ${coords.y}px, rgba(255, 77, 0, 0.04), #141414 70%)`
+          : "#141414"
+      }}
+      className="rounded-2xl border border-border p-6 shadow-2xl transition-all duration-300 relative overflow-hidden"
+    >
       <div className="flex items-center gap-3">
-        <div className="rounded-xl bg-indigo-50 p-2.5 text-indigo-600">
-          <BrainCircuit className="h-6 w-6" />
+        <div className="rounded-xl bg-accent/10 p-2.5 text-accent">
+          <BrainCircuit className="h-6 w-6 animate-pulse" />
         </div>
         <div>
-          <h2 className="font-display text-lg font-bold text-slate-900">The Panic Box</h2>
-          <p className="text-xs text-slate-500">Unload your messy thoughts, raw deadlines, or unorganized assignments.</p>
+          <h2 className="font-display text-base font-extrabold text-fg tracking-tight">The Panic Box</h2>
+          <p className="text-xs text-muted">Unload your messy thoughts, raw deadlines, or unorganized assignments.</p>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-4">
         {/* Preset suggestions */}
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Feeling stuck? Try a preset:</span>
-          <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-muted">Feeling stuck? Try a quick scenario:</span>
+          <div className="mt-2 flex flex-wrap gap-2">
             {PRESETS.map((preset, idx) => (
               <button
                 key={idx}
                 type="button"
-                onClick={() => setText(preset)}
-                className="text-left text-xs text-slate-600 bg-whiteboard hover:bg-slate-100 border border-slate-100/70 hover:border-slate-200 rounded-xl px-3 py-1.5 transition-all truncate max-w-full"
-                title={preset}
+                onClick={() => setText(preset.text)}
+                className="text-left text-[11px] font-mono text-muted hover:text-fg bg-surface hover:bg-accent-glow/20 border border-border hover:border-accent rounded-lg px-2.5 py-1.5 transition-all truncate max-w-full cursor-pointer"
+                title={preset.text}
               >
-                Preset {idx + 1}: {preset.substring(0, 45)}...
+                {preset.label}
               </button>
             ))}
           </div>
@@ -210,8 +232,8 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
             value={text}
             onChange={(e) => setText(e.target.value)}
             disabled={isLoading}
-            placeholder="E.g., 'I have this chemistry lab due in 6 hours and I haven't started. The instructions are confusing, I'm stressed, and I keep scrolling social media instead of starting...'"
-            className="w-full min-h-36 rounded-xl border border-slate-200 bg-whiteboard/40 p-4 pb-12 text-sm text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:opacity-50 transition-all resize-y"
+            placeholder="What went wrong? E.g., 'I have a major deadline in 2 hours and haven't started. I'm totally panicked...'"
+            className="w-full min-h-36 rounded-xl border border-border bg-surface/50 p-4 pb-12 text-sm text-fg placeholder-muted/60 focus:border-accent focus:bg-surface focus:outline-none focus:ring-1 focus:ring-accent/30 disabled:opacity-50 transition-all resize-y"
           />
           
           {/* Voice input button inside the textarea */}
@@ -221,15 +243,15 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
               onClick={toggleListening}
               className={`absolute bottom-3 left-3 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 isListening
-                  ? "bg-rose-500 hover:bg-rose-600 text-white animate-pulse shadow-md shadow-rose-200"
-                  : "bg-whiteboard hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/80"
+                  ? "bg-accent hover:bg-accent/90 text-bg animate-pulse shadow-lg shadow-accent/20"
+                  : "bg-surface hover:bg-border text-muted hover:text-fg border border-border"
               }`}
               title={isListening ? "Stop voice listening" : "Transcribe voice in real-time"}
             >
               {isListening ? (
                 <>
-                  <MicOff className="h-3.5 w-3.5 animate-bounce" />
-                  <span>Stop Voice ({text.length > 0 ? "Listening..." : "Speak now"})</span>
+                  <MicOff className="h-3.5 w-3.5 animate-bounce text-bg" />
+                  <span className="text-bg">Listening...</span>
                 </>
               ) : (
                 <>
@@ -240,8 +262,8 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
             </button>
           )}
 
-          <div className="absolute bottom-3 right-3 text-[10px] font-mono text-slate-400">
-            {text.length} characters
+          <div className="absolute bottom-3 right-3 text-[10px] font-mono text-muted">
+            {text.length} / 2000
           </div>
         </div>
 
@@ -252,8 +274,8 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
           onDrop={handleDrop}
           className={`relative rounded-xl border border-dashed p-4 text-center transition-all ${
             isDragging 
-              ? "border-indigo-500 bg-indigo-50/50" 
-              : "border-slate-200 bg-white hover:border-slate-300"
+              ? "border-accent bg-accent/5" 
+              : "border-border bg-surface/30 hover:border-accent/40"
           }`}
         >
           <input
@@ -269,27 +291,27 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
               onClick={() => fileInputRef.current?.click()}
               className="flex flex-col items-center justify-center gap-1.5 cursor-pointer py-1"
             >
-              <div className="rounded-full bg-slate-50 p-2 text-slate-500 hover:text-indigo-600 transition-colors">
+              <div className="rounded-full bg-surface p-2 text-muted hover:text-accent transition-colors">
                 <Paperclip className="h-4 w-4" />
               </div>
-              <p className="text-xs font-semibold text-slate-600">
-                Attach reference document <span className="text-indigo-600 font-bold hover:underline">or drag it here</span>
+              <p className="text-xs font-semibold text-fg/90">
+                Attach reference document <span className="text-accent font-bold hover:underline">or drag here</span>
               </p>
-              <p className="text-[10px] text-slate-400">
-                Supports assignment sheets, rubrics, or schedules (PDF, PNG, JPEG)
+              <p className="text-[10px] text-muted">
+                Supports rubrics, instructions, or schedules (PDF, PNG, JPEG)
               </p>
             </div>
           ) : (
-            <div className="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-lg p-2.5 text-left">
+            <div className="flex items-center justify-between bg-surface border border-border rounded-lg p-2.5 text-left">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600 shrink-0">
+                <div className="rounded-lg bg-accent/10 p-2 text-accent shrink-0">
                   <FileText className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-slate-800 truncate" title={attachedFile.name}>
+                  <p className="text-xs font-bold text-fg truncate" title={attachedFile.name}>
                     {attachedFile.name}
                   </p>
-                  <p className="text-[10px] text-slate-400 font-mono">
+                  <p className="text-[10px] text-muted font-mono">
                     {(attachedFile.file.size / 1024).toFixed(1)} KB • {attachedFile.file.type.split("/")[1].toUpperCase()}
                   </p>
                 </div>
@@ -297,7 +319,7 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
               <button
                 type="button"
                 onClick={() => setAttachedFile(null)}
-                className="rounded-lg p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer"
+                className="rounded-lg p-1.5 text-muted hover:text-accent hover:bg-accent/5 transition-colors shrink-0 cursor-pointer"
                 title="Remove file"
               >
                 <X className="h-3.5 w-3.5" />
@@ -308,24 +330,24 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
 
         {/* Coaching Tone Picker */}
         <div className="space-y-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Choose your Coach's personality:</span>
+          <span className="text-[10px] font-mono uppercase tracking-wider text-muted">Select Rescue Specialist Tone:</span>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {TONES.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setSelectedTone(t.id)}
-                className={`flex flex-col items-start rounded-xl border p-3 transition-all ${
+                className={`flex flex-col items-start rounded-xl border p-3 transition-all cursor-pointer ${
                   selectedTone === t.id
-                    ? "border-indigo-600 bg-indigo-50/40 ring-1 ring-indigo-500"
-                    : "border-slate-200 bg-white hover:border-slate-300"
+                    ? "border-accent bg-accent-glow/10 ring-1 ring-accent"
+                    : "border-border bg-surface/40 hover:border-border/80"
                 }`}
               >
-                <div className="flex items-center gap-1.5 font-semibold text-slate-800 text-sm">
+                <div className="flex items-center gap-1.5 font-bold text-fg text-xs">
                   <span>{t.emoji}</span>
                   <span>{t.label}</span>
                 </div>
-                <span className="mt-1 text-[11px] text-slate-500 leading-normal text-left">{t.description}</span>
+                <span className="mt-1 text-[10px] text-muted leading-normal text-left">{t.description}</span>
               </button>
             ))}
           </div>
@@ -335,21 +357,21 @@ export const PanicBox: React.FC<PanicBoxProps> = ({ onAnalyze, isLoading }) => {
         <button
           type="submit"
           disabled={isLoading || !text.trim()}
-          className={`w-full flex items-center justify-center gap-2 rounded-xl py-3 px-4 font-semibold text-sm shadow-sm transition-all ${
+          className={`w-full flex items-center justify-center gap-2 rounded-xl py-3 px-4 font-bold text-sm transition-all cursor-pointer ${
             isLoading || !text.trim()
-              ? "bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-100"
-              : "bg-indigo-600 hover:bg-indigo-700 text-white hover:shadow-md hover:shadow-indigo-100 cursor-pointer active:scale-[0.98]"
+              ? "bg-surface text-muted/50 cursor-not-allowed border border-border"
+              : "bg-accent hover:bg-accent/90 text-bg hover:shadow-[0_4px_24px_rgba(255,77,0,0.35)] active:scale-[0.98]"
           }`}
         >
           {isLoading ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin text-indigo-400" />
+              <Loader2 className="h-4 w-4 animate-spin text-bg" />
               <span>Coaching algorithms working...</span>
             </>
           ) : (
             <>
               <Sparkles className="h-4 w-4" />
-              <span>De-Panic & Break It Down</span>
+              <span>Rescue Me</span>
             </>
           )}
         </button>
